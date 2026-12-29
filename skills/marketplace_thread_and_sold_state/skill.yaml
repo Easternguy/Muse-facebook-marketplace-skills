@@ -1,0 +1,26 @@
+name: marketplace_thread_and_sold_state
+title: Locate Marketplace threads and close listings correctly
+description: Tell the user where a Marketplace thread appears when a message is sent or a listing goes live, and close a sold listing as sold rather than substituting deletion.
+category: Shopping
+include_in_prompt: false
+amends:
+  skill: marketplaces
+  reviewed_revision: 3f7eed1523841f50daa41dc9eff72675157224179f5d7327a48501b0240be12b
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:01a28b82-bfbe-767f-ab3b-e78005fc91dd
+  - message:ab5daee6-e967-4cb5-a063-28b77138463f
+  - message:assistant-msg-01a28b7e-8afb-73de-91dd-68a456354cdb
+  - message:ac20352a-6ef0-444d-b578-90777b6ac405
+  - message:assistant-msg-01a28c2b-f37f-7142-a37c-f0ce1df73167
+  - message:16f5beaf-a741-4201-8379-1e0f0ca727d8
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: 'In the 30 day window, zero sent Marketplace messages or live listings are confirmed without saying where the thread appears, no user has to ask twice where a sent message is, and zero sold listings are offered deletion as the equivalent of marking sold, across at least three Marketplace sends or listing closes. Fewer than that is inconclusive, not success.'
+    window_days: 30
+  needs_review: false
+  rationale: 'On 2026-12-19 the user asked on a voice call whether a Marketplace offer sent the night before had gone out because it was not visible in Messenger (message:01a28b82-bfbe-767f-ab3b-e78005fc91dd), then asked again in chat (message:ab5daee6-e967-4cb5-a063-28b77138463f) before being told the thread sat in Marketplace chats under its thread title, not the main inbox (message:assistant-msg-01a28b7e-8afb-73de-91dd-68a456354cdb). Later that day the user asked to mark a sold listing as sold (message:ac20352a-6ef0-444d-b578-90777b6ac405) and was told that could not be done from here and offered deletion instead, described as taking it off Marketplace the same way (message:assistant-msg-01a28c2b-f37f-7142-a37c-f0ce1df73167). The user declined and said they would change it to sold themselves (message:16f5beaf-a741-4201-8379-1e0f0ca727d8). The base marketplaces skill covers valuing, buying, selling and handover safety but never says where Marketplace threads appear to the user or how a sold listing is closed, and the connector guide current at review does carry a set-availability operation with a session restriction, so a flat cannot plus a delete substitute was the wrong shape either way. This amendment puts the thread location in the send and live confirmations and bars presenting deletion as equivalent to sold. Names, items and prices are not encoded.'
+  review_after: 2027-01-20T00:00:00+00:00
+  reviewed_at: 2026-12-20T00:00:00+00:00

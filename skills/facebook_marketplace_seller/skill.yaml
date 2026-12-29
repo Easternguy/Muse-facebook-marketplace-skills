@@ -1,0 +1,5 @@
+name: facebook_marketplace_seller
+title: Sell on Facebook Marketplace end to end
+description: Write, price, negotiate, relist and track Facebook Marketplace sales for the user, with buyer replies previewed for approval before sending. Use for sell this, price checks, buyer messages, pickups, bundles, flips and sales totals.
+category: Shopping
+include_in_prompt: true

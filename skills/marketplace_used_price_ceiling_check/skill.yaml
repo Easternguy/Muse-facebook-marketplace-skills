@@ -1,0 +1,28 @@
+name: marketplace_used_price_ceiling_check
+title: Price used items against the new and clearance ceiling
+description: Value or price a used item from sold listings, unsold listing age and the current new or clearance price before recommending a Marketplace asking price.
+category: Shopping
+include_in_prompt: false
+amends:
+  skill: marketplaces
+  reviewed_revision: 3f7eed1523841f50daa41dc9eff72675157224179f5d7327a48501b0240be12b
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:5227cd65-4cc6-42d1-9503-8c9d3aea2189
+  - message:assistant-msg-01a29613-768e-7565-806b-d473c249cf36
+  - message:f60913bf-d667-47dc-8f64-0164242eb082
+  - message:assistant-msg-01a29616-282c-7220-a167-3957670887ed
+  - message:ea505d72-ddef-40da-84d5-3ea5de940411
+  - message:2eab3d18-81a9-4316-81eb-b693b9adc3e1
+  - message:assistant-msg-01a296b1-65f2-74fd-b643-9aeb7cc4957a
+  - message:assistant-msg-01a296b3-a5d0-77d6-925f-c3c6c486606c
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: 'In the 30 day window, zero used-item price recommendations rest only on asking listings or the original retail price, exceed a credible new or clearance ceiling without sold scarcity evidence, or need the user to supply the clearance price, across at least three valuations. Fewer than that is inconclusive, not success.'
+    window_days: 30
+  needs_review: false
+  rationale: 'On 2026-12-21 the user asked what a labelled flat-pack shelving unit was called and what to list it for on Marketplace (message:5227cd65-4cc6-42d1-9503-8c9d3aea2189). The answer priced a single unit from two unsold asking listings and the original new price, with the quantity still unsettled (message:assistant-msg-01a29613-768e-7565-806b-d473c249cf36). The user corrected both points, saying it was one unit, discontinued, and had sold new at about a third of that original price on clearance (message:f60913bf-d667-47dc-8f64-0164242eb082). Only then were the clearance price and the months those listings had sat unsold checked, and the recommendation fell below the clearance ceiling (message:assistant-msg-01a29616-282c-7220-a167-3957670887ed), which the user took at the faster-sale figure (message:ea505d72-ddef-40da-84d5-3ea5de940411). Hours later a used arcade machine valuation again built its range from asking listings for bigger and newer units with no sold prices or listing ages (message:2eab3d18-81a9-4316-81eb-b693b9adc3e1, message:assistant-msg-01a296b1-65f2-74fd-b643-9aeb7cc4957a, message:assistant-msg-01a296b3-a5d0-77d6-925f-c3c6c486606c). The base marketplaces skill already says to value from sold listings and compare with the new price, but it never names the last clearance price of a discontinued item as the ceiling, what to do when the platform shows no sold data, or how long-unsold asking listings should be read, which is exactly where both valuations went wrong. This amendment adds those steps. Item names, prices and locations are not encoded.'
+  review_after: 2027-01-22T00:00:00+00:00
+  reviewed_at: 2026-12-22T00:00:00+00:00
